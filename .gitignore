@@ -9,3 +9,4 @@ out/
 coverage/
 .vscode/
 prisma/migrations/dev.db*
+*.tsbuildinfo

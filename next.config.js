@@ -30,6 +30,8 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   reactStrictMode: true,
   poweredByHeader: false,
   // ✅ Fix for 404 chunk errors after redeployment

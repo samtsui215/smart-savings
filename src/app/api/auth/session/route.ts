@@ -38,6 +38,14 @@ export async function POST(req: Request) {
     if (!user && email) {
       const byEmail = await prisma.user.findUnique({ where: { email } });
       if (byEmail) {
+        // Anyone can register an unverified address, so email alone must
+        // never be enough to take over an existing account's data.
+        if (!decoded.email_verified) {
+          throw Object.assign(
+            new Error("Verify your email address before signing in to this account"),
+            { status: 403 },
+          );
+        }
         user = await prisma.user.update({
           where: { id: byEmail.id },
           data: { firebaseUid: uid },

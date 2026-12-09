@@ -1,5 +1,5 @@
 /**
- * Edge middleware: CSRF defense + auth gate.
+ * Request proxy (Next.js "proxy" convention): CSRF defense + auth gate.
  *
  * 1. CSRF — state-changing API requests (POST/PUT/PATCH/DELETE) must come
  *    from our own origin. Browsers always send an Origin header on such
@@ -8,7 +8,7 @@
  *    on top of the SameSite=Lax session cookie as defense in depth.
  *
  * 2. Auth gate — Firebase session cookies can only be *verified* with the
- *    Admin SDK, which is Node-only and can't run at the edge. Middleware
+ *    Admin SDK, which makes a network call. The proxy
  *    therefore does a cheap presence check; the real cryptographic
  *    verification happens in route handlers / server components via
  *    requireSession(). A forged or expired cookie passes this gate but is
@@ -50,7 +50,7 @@ function isSameOrigin(req: NextRequest): boolean {
   }
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isApi = pathname.startsWith("/api/");
 

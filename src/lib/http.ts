@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 
 /**
  * Centralised error handler for API routes. Mapping rules:
@@ -11,7 +11,7 @@ import { ZodError } from "zod";
 export function apiError(err: unknown): NextResponse {
   if (err instanceof ZodError) {
     return NextResponse.json(
-      { error: "validation_error", issues: err.flatten() },
+      { error: "validation_error", issues: z.flattenError(err) },
       { status: 400 },
     );
   }

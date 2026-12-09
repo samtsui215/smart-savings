@@ -27,7 +27,7 @@ export default function AffordCheck() {
         <span className="size-7 rounded-lg bg-accent-50 text-accent-700 grid place-items-center text-sm">?</span>
         <h3 className="font-semibold tracking-tight">Can I afford this?</h3>
       </div>
-      <p className="text-xs text-ink-500 mb-3">We'll suggest a bucket to pay from.</p>
+      <p className="text-xs text-ink-500 mb-3">We&apos;ll suggest a bucket to pay from.</p>
 
       <form onSubmit={ask} className="flex gap-2">
         <div className="relative flex-1">

@@ -49,7 +49,7 @@ export default function TransactionHistory({ recent }: { recent: TransactionDTO[
       {recent.length === 0 ? (
         <div className="px-5 py-10 text-center">
           <p className="text-sm font-medium text-ink-700">No transactions yet</p>
-          <p className="text-xs text-ink-500 mt-1">Use "Move money" to make your first deposit.</p>
+          <p className="text-xs text-ink-500 mt-1">Use &quot;Move money&quot; to make your first deposit.</p>
         </div>
       ) : (
         <ul className="divide-y divide-ink-100">

@@ -12,8 +12,8 @@ import "server-only";
  *      short-lived ID token.
  *   4. Every request re-verifies the session cookie via the Admin SDK.
  *
- * Note: verification needs the Admin SDK (Node only), so middleware can't do
- * it — middleware only checks cookie presence and real verification happens
+ * Note: verification needs the Admin SDK and a network call, so src/proxy.ts
+ * doesn't do it — the proxy only checks cookie presence and real verification happens
  * here, in route handlers and server components.
  */
 import { cookies } from "next/headers";
@@ -30,7 +30,7 @@ export interface FirebaseSession {
 
 /** Verify the session cookie. Returns the Firebase identity, or null. */
 export async function getSession(): Promise<FirebaseSession | null> {
-  const cookie = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const cookie = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   if (!cookie) return null;
   try {
     // checkRevoked=true so a signed-out / disabled user is rejected promptly.
@@ -78,7 +78,7 @@ export async function createSessionCookie(idToken: string): Promise<void> {
   const sessionCookie = await adminAuth().createSessionCookie(idToken, {
     expiresIn: SESSION_TTL_MS,
   });
-  cookies().set(SESSION_COOKIE_NAME, sessionCookie, {
+  (await cookies()).set(SESSION_COOKIE_NAME, sessionCookie, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -87,6 +87,6 @@ export async function createSessionCookie(idToken: string): Promise<void> {
   });
 }
 
-export function clearSessionCookie(): void {
-  cookies().delete(SESSION_COOKIE_NAME);
+export async function clearSessionCookie(): Promise<void> {
+  (await cookies()).delete(SESSION_COOKIE_NAME);
 }
