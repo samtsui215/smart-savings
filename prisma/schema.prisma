@@ -11,12 +11,9 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // Pooled connection used by the app at runtime. On serverless (Vercel)
-  // this MUST be a pooled URL (PgBouncer / Neon pooler) or you'll exhaust
-  // Postgres connections under concurrency.
+  // Local database, as the limited app role (reads and writes rows only).
   url       = env("DATABASE_URL")
-  // Direct (non-pooled) connection used only for `prisma migrate`. Pooled
-  // connections can't run migrations. Locally this can equal DATABASE_URL.
+  // Same database as the owner role, used only for `prisma migrate`.
   directUrl = env("DIRECT_URL")
 }
 
