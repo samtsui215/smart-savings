@@ -30,6 +30,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   agentRules: false,
   experimental: { agentUpgrade: false },
   reactStrictMode: true,

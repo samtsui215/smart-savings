@@ -8,9 +8,22 @@ const inter = Inter({
   display: "swap",
 });
 
+// Set only when the app is hosted in a subfolder, e.g. "/savings".
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: "Smart Savings Allocator",
   description: "Assign every dollar of your savings to a purpose.",
+  manifest: `${basePath}/manifest.webmanifest`,
+  icons: {
+    icon: [
+      { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/favicon-32.png`, sizes: "32x32", type: "image/png" },
+    ],
+    apple: { url: `${basePath}/apple-touch-icon.png`, sizes: "180x180" },
+  },
+  // Label under the iPhone home screen icon.
+  other: { "apple-mobile-web-app-title": "Smart Saver" },
 };
 
 // Lock the layout to the device width so phones render at 1:1 instead of a
