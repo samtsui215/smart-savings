@@ -185,7 +185,7 @@ savingsfullstack/
 ### Prerequisites
 
 - Node 18+ (Next.js 14 requires it)
-- A running PostgreSQL instance you can write to
+- A [Neon](https://neon.tech) Postgres database (or any PostgreSQL you can write to)
 
 ### 1. Install dependencies
 
@@ -201,7 +201,8 @@ is ready before you run anything else.
 ```bash
 cp .env.example .env
 # edit .env:
-#   DATABASE_URL  → your Postgres
+#   DATABASE_URL  → Neon pooled connection, limited app role
+#   DIRECT_URL    → Neon direct connection, owner role (migrations, backups)
 #   JWT_SECRET    → openssl rand -base64 48
 ```
 
@@ -211,7 +212,8 @@ cp .env.example .env
 npm run db:migrate -- --name init
 ```
 
-(Use `npm run db:deploy` in production.)
+Use `npm run db:deploy` for a database that holds real data. `db:migrate` is a
+development command and can offer to reset the database.
 
 ### 4. (Optional) Seed a demo user
 
@@ -237,6 +239,7 @@ npm run dev
 | `npm run db:migrate` | Apply schema changes in dev |
 | `npm run db:studio` | Visual DB inspector |
 | `npm run db:seed` | Create the demo user |
+| `npm run db:backup` | Dump the database to `~/.savings-db/backups` (needs `postgresql@18`) |
 
 ---
 

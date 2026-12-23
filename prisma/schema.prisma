@@ -11,9 +11,9 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // Local database, as the limited app role (reads and writes rows only).
+  // Neon, pooled connection, as the limited app role (rows only).
   url       = env("DATABASE_URL")
-  // Same database as the owner role, used only for `prisma migrate`.
+  // Same database, direct connection as the owner role: migrations only.
   directUrl = env("DIRECT_URL")
 }
 
